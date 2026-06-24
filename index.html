@@ -47,6 +47,10 @@
   .fld input,.fld select{width:100%;background:transparent;border:none;border-bottom:1.5px solid var(--line2);
     color:var(--ink);font-size:16px;font-family:var(--sans);padding:6px 2px;border-radius:0}
   .fld input:focus,.fld select:focus{outline:none;border-bottom-color:var(--gold)}
+  .fld input.lock{color:var(--green);font-weight:700;border-bottom:1px dashed var(--line2);
+    background:var(--soft);cursor:default;padding-left:8px}
+  .fld input.lock:focus{border-bottom-color:var(--line2)}
+  .fld label .lk{color:var(--gold);font-size:11px;font-weight:700;margin-left:4px}
   .fld .hint{font-size:11px;color:var(--ink2);margin-top:4px;opacity:.85}
   select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%);
     background-position:calc(100% - 14px) 14px,calc(100% - 9px) 14px;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
@@ -149,12 +153,12 @@
       <div class="fld"><label>成交倍數（×補償地價）</label>
         <input id="mult" type="number" value="3.3" step="0.1">
         <div class="hint">買價＝補償地價×倍數</div></div>
-      <div class="fld"><label>權值係數</label>
-        <input id="kfac" type="number" value="2.71" step="0.01">
+      <div class="fld"><label>權值係數<span class="lk">自動</span></label>
+        <input id="kfac" type="number" value="2.71" step="0.01" class="lock" readonly tabindex="-1">
         <div class="hint">機場 重劃2.71／未2.39；市府 重劃2.1／未1.87</div></div>
-      <div class="fld"><label>配地公告現值（萬元/㎡）</label>
-        <input id="pv" type="number" value="12" step="0.1">
-        <div class="hint" id="pvhint">商三 機場12／市府10.5；住四 機場7.3</div></div>
+      <div class="fld"><label>配地公告現值（萬元/㎡）<span class="lk">自動</span></label>
+        <input id="pv" type="number" value="12" step="0.1" class="lock" readonly tabindex="-1">
+        <div class="hint" id="pvhint">隨地目自動帶入</div></div>
       <div class="fld"><label>配回後目標售價（萬元/坪）</label>
         <input id="target" type="number" value="100" step="5">
         <div class="hint">預估 120 年區域行情 120–150</div></div>
@@ -189,8 +193,9 @@
         <tr><td>中壢體育園區重劃區</td><td>50–60</td><td>—</td><td>72 公頃＋大巨蛋＋綠線延伸</td></tr>
         <tr><td>A20 興南站特區</td><td>45–55</td><td>—</td><td>中壢重劃成長區</td></tr>
         <tr><td>航空城農地（現況）</td><td>—</td><td>一期/機場 15、二期 11</td><td>98 年僅 1–2 萬</td></tr>
-        <tr class="hi"><td>航空城配回商業用地（本案）</td><td>—</td><td id="o_costref">—</td><td>現在買進的每坪成本</td></tr>
-        <tr class="hi"><td>航空城配回商業用地（預估 120 年）</td><td>—</td><td>120–150</td><td>區域預估成交金額</td></tr>
+        <tr class="hi"><td>航空城配回土地（本案）</td><td colspan="2" id="o_costref" style="text-align:right">—</td><td>現在買進的每坪成本</td></tr>
+        <tr><td>航空城配回住宅用地（預估 120 年）</td><td>60–80</td><td>—</td><td>區域預估成交金額</td></tr>
+        <tr><td>航空城配回商業用地（預估 120 年）</td><td>—</td><td>120–150</td><td>區域預估成交金額</td></tr>
       </tbody>
     </table>
     <div class="cap">本案配地成本 <b id="o_costref2">—</b> 萬/坪，相對青埔商業用地 150 萬、信義區 830 萬以上，仍處低基期。115/05–117/09 期間區段徵收土地尚無實價登錄可查，買方有機會以較低價位進場。</div>
@@ -228,9 +233,9 @@
   <section>
     <div class="sh"><div class="no">05</div><div class="tt">建商開發效益試算<small>配回土地 → 容積 → 建坪 → 成本 → 推案售價</small></div></div>
     <div class="form" style="margin-bottom:20px">
-      <div class="fld"><label>基準容積率（%）</label><input id="baseFAR" type="number" value="360" step="10"><div class="hint" id="farhint">隨地目自動帶入，可手動調整</div></div>
-      <div class="fld"><label>基準建蔽率（%）</label><input id="baseCov" type="number" value="70" step="5"></div>
-      <div class="fld"><label>土地買進成本（萬/坪）</label><input id="landcost" type="number" value="60" step="5"></div>
+      <div class="fld"><label>基準容積率（%）<span class="lk">自動</span></label><input id="baseFAR" type="number" value="360" step="10" class="lock" readonly tabindex="-1"><div class="hint">隨地目自動帶入</div></div>
+      <div class="fld"><label>基準建蔽率（%）<span class="lk">自動</span></label><input id="baseCov" type="number" value="70" step="5" class="lock" readonly tabindex="-1"><div class="hint">隨地目自動帶入</div></div>
+      <div class="fld"><label>土地買進成本（萬/坪）<span class="lk">自動</span></label><input id="landcost" type="number" value="60" step="5" class="lock" readonly tabindex="-1"><div class="hint">帶入第 02 節配地成本</div></div>
       <div class="fld"><label>營造成本（萬/坪）</label><input id="build" type="number" value="14" step="0.5"></div>
       <div class="fld"><label>間接成本（萬/坪）</label><input id="indir" type="number" value="1.5" step="0.5"></div>
       <div class="fld"><label>推案售價（住宅，萬/坪）</label><input id="sell" type="number" value="45" step="1"></div>
@@ -299,23 +304,26 @@ const f1=n=>(Math.round(n*10)/10).toLocaleString();
 const f2=n=>(Math.round(n*100)/100).toLocaleString();
 
 // 全分區（建蔽/容積/最小面積/最小面寬/公告現值）
+// pv＝機場園區公告現值（萬/㎡）；市府一期＝×0.875。conf:true 為確認值，其餘為預估
 const ZONE=[
- {k:'r1', g:'住商', n:'第一種住宅區',     far:180, cov:50, sz:'—'},
- {k:'r11',g:'住商', n:'第一之一種住宅區', far:120, cov:50, sz:'—'},
- {k:'r2', g:'住商', n:'第二種住宅區',     far:200, cov:60, sz:'—／5M'},
- {k:'r3', g:'住商', n:'第三種住宅區',     far:180, cov:60, sz:'—／7M'},
- {k:'r4', g:'住商', n:'第四種住宅區',     far:200, cov:50, sz:'500㎡／10M', pv:{airport:7.3}},
- {k:'r5', g:'住商', n:'第五種住宅區',     far:240, cov:50, sz:'1000㎡／20M（安置/社宅300%）'},
- {k:'c1', g:'住商', n:'第一種商業區',     far:240, cov:70, sz:'—／7M'},
- {k:'c2', g:'住商', n:'第二種商業區',     far:280, cov:70, sz:'—／10M'},
- {k:'c3', g:'住商', n:'第三種商業區（商三）', far:360, cov:70, sz:'1000㎡／20M', pv:{airport:12,city:10.5}},
- {k:'c4', g:'住商', n:'第四種商業區',     far:380, cov:70, sz:'2000㎡／30M'},
- {k:'i1', g:'產業', n:'第一種產業專用區', far:180, cov:70, sz:'—'},
- {k:'i2', g:'產業', n:'第二種產業專用區', far:210, cov:70, sz:'—'},
- {k:'i3', g:'產業', n:'第三種產業專用區', far:280, cov:70, sz:'5000–7500㎡／50–60M'},
- {k:'i4', g:'產業', n:'第四種產業專用區', far:320, cov:70, sz:'1000–7500㎡／20–60M'},
+ {k:'r1', g:'住商', n:'第一種住宅區',     far:180, cov:50, sz:'—',        pv:5.5},
+ {k:'r11',g:'住商', n:'第一之一種住宅區', far:120, cov:50, sz:'—',        pv:5.0},
+ {k:'r2', g:'住商', n:'第二種住宅區',     far:200, cov:60, sz:'—／5M',     pv:6.5},
+ {k:'r3', g:'住商', n:'第三種住宅區',     far:180, cov:60, sz:'—／7M',     pv:6.0},
+ {k:'r4', g:'住商', n:'第四種住宅區',     far:200, cov:50, sz:'500㎡／10M', pv:7.3, conf:'airport'},
+ {k:'r5', g:'住商', n:'第五種住宅區',     far:240, cov:50, sz:'1000㎡／20M（安置/社宅300%）', pv:7.0},
+ {k:'c1', g:'住商', n:'第一種商業區',     far:240, cov:70, sz:'—／7M',     pv:8.5},
+ {k:'c2', g:'住商', n:'第二種商業區',     far:280, cov:70, sz:'—／10M',    pv:10.0},
+ {k:'c3', g:'住商', n:'第三種商業區（商三）', far:360, cov:70, sz:'1000㎡／20M', pv:12, conf:'both'},
+ {k:'c4', g:'住商', n:'第四種商業區',     far:380, cov:70, sz:'2000㎡／30M', pv:12.5},
+ {k:'i1', g:'產業', n:'第一種產業專用區', far:180, cov:70, sz:'—',        pv:3.5},
+ {k:'i2', g:'產業', n:'第二種產業專用區', far:210, cov:70, sz:'—',        pv:3.8},
+ {k:'i3', g:'產業', n:'第三種產業專用區', far:280, cov:70, sz:'5000–7500㎡／50–60M', pv:4.2},
+ {k:'i4', g:'產業', n:'第四種產業專用區', far:320, cov:70, sz:'1000–7500㎡／20–60M', pv:4.5},
 ];
 const KFAC={airport:{yes:2.71,no:2.39},city:{yes:2.1,no:1.87}};
+const pvFor=(z,a)=> a==='airport'? z.pv : Math.round(z.pv*0.875*10)/10;
+const pvConf=(z,a)=> z.conf==='both' || (z.conf==='airport' && a==='airport');
 
 // 建立下拉與附錄表
 (function init(){
@@ -337,8 +345,10 @@ function syncPresets(){
   const a=$('area').value,r=$('repar').value,z=curZone();
   $('kfac').value=KFAC[a][r];
   $('baseFAR').value=z.far; $('baseCov').value=z.cov;
-  if(z.pv&&z.pv[a]!=null){$('pv').value=z.pv[a];$('zinfo').textContent=`${z.n}　基準 ${z.far}%／${z.cov}%`;}
-  else{$('zinfo').textContent=`${z.n}　基準 ${z.far}%／${z.cov}%　·　公告現值請依個案查調`;}
+  $('pv').value=pvFor(z,a);
+  const tag=pvConf(z,a)?'確認值':'預估，請依個案查調';
+  $('pvhint').textContent=`${z.n}：${pvFor(z,a)} 萬/㎡（${tag}）`;
+  $('zinfo').textContent=`${z.n}　基準 ${z.far}%／${z.cov}%`;
   calc();
 }
 
@@ -357,7 +367,8 @@ function calc(){
   const above=base+bonus, dig=+$('dig').value, fl=+$('base_floor').value;
   const underPublic=dig*fl/2, ratio=(above+underPublic)/100;
 
-  const land=+$('landcost').value,bd=+$('build').value,idr=+$('indir').value,sell=+$('sell').value;
+  $('landcost').value=f1(cost);                 // 帶入第02節配地成本
+  const land=cost,bd=+$('build').value,idr=+$('indir').value,sell=+$('sell').value;
   const landshare=ratio>0?land/ratio:0, totcost=landshare+bd+idr;
   const margin=totcost>0?(sell-totcost)/totcost*100:0, annual=margin/3;
   $('o_ratio').textContent=f2(ratio); $('o_landshare').textContent=f2(landshare);
@@ -381,7 +392,7 @@ function calc(){
 function resetAll(){
   $('area').value='airport';$('repar').value='yes';$('zone').value='c3';
   $('comp').value=10000;$('mult').value=3.3;$('target').value=100;
-  $('landcost').value=60;$('build').value=14;$('indir').value=1.5;$('sell').value=45;
+  $('build').value=14;$('indir').value=1.5;$('sell').value=45;
   $('base_floor').value=4;$('dig').value=80;
   $('b_mrt').checked=$('b_open').checked=$('b_free').checked=true;
   $('b_afford').checked=$('b_donate').checked=false;
